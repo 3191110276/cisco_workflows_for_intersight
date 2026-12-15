@@ -27,6 +27,24 @@ The October 22 update removes **Upgrade ID to Check**, **Upgrade Resource Type
 to Check**, **Upgrade Status ID to Check**, and the status-only progress outputs.
 The upgrade workflow no longer depends on the status atomic.
 
+## Failure reporting
+
+An image-inspection helper failure reports that its internal cause is unknown;
+it does not establish that the firmware is incompatible. The fallback explicitly
+records that this run submitted no upgrade request.
+
+An unreliable submission response, or a missing usable Result from the
+submission atomic, leaves acceptance unknown and requires inspection before
+retrying. The workflow never retries the submission automatically. For a new
+create response, tracking IDs require a match to the selected target and image.
+Specific failure reasons appear in both Error Message and the terminal summary.
+The original sanitized upstream wording remains available when the displayed
+message corrects Intersight's generic use of “server” for a chassis or domain.
+
+Run the standard-library regression suite with
+`python3 -m unittest discover -s tests -p 'test_*.py'`.
+The tests use local API stubs; they do not call Intersight or change hardware.
+
 ## Import the update
 
 Import these definitions in this order, updating their existing definitions:
