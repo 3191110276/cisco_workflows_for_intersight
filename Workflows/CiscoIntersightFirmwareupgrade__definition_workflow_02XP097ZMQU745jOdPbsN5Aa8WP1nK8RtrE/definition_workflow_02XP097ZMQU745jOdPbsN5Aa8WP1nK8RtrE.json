@@ -329,6 +329,82 @@
         "object_type": "definition_activity",
         "actions": [
           {
+            "unique_name": "definition_activity_02Z3AAXNVAM5J09756a18e3b1d569b92428",
+            "name": "Trim String",
+            "title": "Trim Target Type",
+            "type": "core.trim_string",
+            "base_type": "activity",
+            "properties": {
+              "continue_on_failure": false,
+              "description": "Remove surrounding whitespace from Target Type before validation.",
+              "display_name": "Trim Target Type",
+              "skip_execution": false,
+              "source": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMR5007IVLfM9hDRScyhlxiNmOsN$",
+              "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+              "trim_leading": true,
+              "trim_trailing": true,
+              "continue_on_empty_source_string": true
+            },
+            "object_type": "definition_activity"
+          },
+          {
+            "unique_name": "definition_activity_02Z3AAXNVAM5J06f4f1981bd1a5e83a10ae",
+            "name": "Trim String",
+            "title": "Trim Target Name",
+            "type": "core.trim_string",
+            "base_type": "activity",
+            "properties": {
+              "continue_on_failure": false,
+              "description": "Remove surrounding whitespace from Target Name before validation.",
+              "display_name": "Trim Target Name",
+              "skip_execution": false,
+              "source": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRE9C0bi6pO5ISuM2ZGJ95EOtDY$",
+              "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+              "trim_leading": true,
+              "trim_trailing": true,
+              "continue_on_empty_source_string": true
+            },
+            "object_type": "definition_activity"
+          },
+          {
+            "unique_name": "definition_activity_02Z3AAXNVAM5J04f3629b729b555329f778",
+            "name": "Trim String",
+            "title": "Trim Device Organization",
+            "type": "core.trim_string",
+            "base_type": "activity",
+            "properties": {
+              "continue_on_failure": false,
+              "description": "Remove surrounding whitespace from Device Organization before validation.",
+              "display_name": "Trim Device Organization",
+              "skip_execution": false,
+              "source": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRAEG0RtLK75VPJkOePrwQ2Uvro$",
+              "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+              "trim_leading": true,
+              "trim_trailing": true,
+              "continue_on_empty_source_string": true
+            },
+            "object_type": "definition_activity"
+          },
+          {
+            "unique_name": "definition_activity_02Z3AAXNVAM5J05c5c88f8ac37565a986c7",
+            "name": "Trim String",
+            "title": "Trim Firmware Version",
+            "type": "core.trim_string",
+            "base_type": "activity",
+            "properties": {
+              "continue_on_failure": false,
+              "description": "Remove surrounding whitespace from Firmware Version before validation.",
+              "display_name": "Trim Firmware Version",
+              "skip_execution": false,
+              "source": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRI481zkWRkl9UrUkQOTsHQ6oXA$",
+              "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+              "trim_leading": true,
+              "trim_trailing": true,
+              "continue_on_empty_source_string": true
+            },
+            "object_type": "definition_activity"
+          },
+          {
             "unique_name": "definition_activity_02XP097ZMTNA06kBbKf5aOFVNtDChP5Up2C",
             "name": "Cisco Intersight - Start firmware upgrade",
             "title": "Cisco Intersight - Start firmware upgrade",
@@ -342,10 +418,10 @@
               "description": "Invokes the existing atomic exactly once. The atomic validates inputs, target, image, duplicate-upgrade state, readiness, request shape, and the concrete create response. It returns immediately after a valid Intersight resource is accepted and never polls for completion.",
               "display_name": "Cisco Intersight - Start firmware upgrade",
               "input": {
-                "variable_workflow_02XOKCY8L72EU4Ct7gaVW8C4Pa5cMvhsQep": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMR5007IVLfM9hDRScyhlxiNmOsN$",
-                "variable_workflow_02XOKCY8L72EV4hVC2itz7f90bDXiyFWcjx": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRAEG0RtLK75VPJkOePrwQ2Uvro$",
-                "variable_workflow_02XOKCY8L72EW72L40EM6CEzqmFQ3yyKK5K": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRE9C0bi6pO5ISuM2ZGJ95EOtDY$",
-                "variable_workflow_02XOKCY8L72EX1RkGpfzpo5bPLzLwO72huv": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRI481zkWRkl9UrUkQOTsHQ6oXA$",
+                "variable_workflow_02XOKCY8L72EU4Ct7gaVW8C4Pa5cMvhsQep": "$activity.definition_activity_02Z3AAXNVAM5J09756a18e3b1d569b92428.output.trimmed$",
+                "variable_workflow_02XOKCY8L72EV4hVC2itz7f90bDXiyFWcjx": "$activity.definition_activity_02Z3AAXNVAM5J04f3629b729b555329f778.output.trimmed$",
+                "variable_workflow_02XOKCY8L72EW72L40EM6CEzqmFQ3yyKK5K": "$activity.definition_activity_02Z3AAXNVAM5J06f4f1981bd1a5e83a10ae.output.trimmed$",
+                "variable_workflow_02XOKCY8L72EX1RkGpfzpo5bPLzLwO72huv": "$activity.definition_activity_02Z3AAXNVAM5J05c5c88f8ac37565a986c7.output.trimmed$",
                 "variable_workflow_02XOKCY8L72EY16ebaEgWbOBKrtxoN1Vj77": "Cisco Repository",
                 "variable_workflow_02XOKCY8L72EZ5xHAMXofX8gFmlRDbvgLyo": "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRL7C71KcjtJsNbr5aegGIjGYSw$",
                 "variable_workflow_02XOKCY8L72F11FuIg9iLvGAKsBh8PwNKSO": "",
@@ -590,9 +666,9 @@
                     "$activity.definition_activity_02XP097ZMTNA06kBbKf5aOFVNtDChP5Up2C.output.variable_workflow_02XOKCY8L72FC5jxSq28zDsRALUWd6rcj9a$",
                     "$activity.definition_activity_02XP097ZMTNA06kBbKf5aOFVNtDChP5Up2C.output.variable_workflow_02XOKCY8L72FD6jGidJVfqHludVA351HjQE$",
                     "$activity.definition_activity_02XP097ZMTNA06kBbKf5aOFVNtDChP5Up2C.output.variable_workflow_02XOKCY8L72FE2gpBJF68reaRfWGtPqw6Tw$",
-                    "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRI481zkWRkl9UrUkQOTsHQ6oXA$",
-                    "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRAEG0RtLK75VPJkOePrwQ2Uvro$",
-                    "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.input.variable_workflow_02XP097ZMRE9C0bi6pO5ISuM2ZGJ95EOtDY$",
+                    "$activity.definition_activity_02Z3AAXNVAM5J05c5c88f8ac37565a986c7.output.trimmed$",
+                    "$activity.definition_activity_02Z3AAXNVAM5J04f3629b729b555329f778.output.trimmed$",
+                    "$activity.definition_activity_02Z3AAXNVAM5J06f4f1981bd1a5e83a10ae.output.trimmed$",
                     "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.local.variable_workflow_02Z3AAXNVAM5J0mxo5556Np39lNBw9S2Klv$",
                     "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.local.variable_workflow_02Z3AAXNVAM5J0fARF6p8C7TudDcfyfOiU9$",
                     "$workflow.definition_workflow_02XP097ZMQU745jOdPbsN5Aa8WP1nK8RtrE.local.variable_workflow_02Z3AAXNVAM5J0oUwxqTl1t7HBXL9hMMvct$",

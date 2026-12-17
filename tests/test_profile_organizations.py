@@ -10,6 +10,8 @@ import sys
 import unittest
 from unittest.mock import patch
 
+from firmware_diagnostics_support import NativeFixture, reference
+
 ROOT = Path(__file__).resolve().parents[1]
 DERIVE = json.loads(next((ROOT/'Atomics').glob('CiscoIntersightDeriveprofilefromtemplate__*/*.json')).read_text())['workflow']
 PARENT = json.loads(next((ROOT/'Workflows').glob('*DeploynewServerProfilefromtemplate*/*.json')).read_text())['workflow']
@@ -159,20 +161,41 @@ class ProfileOrganizationTests(unittest.TestCase):
                 'template-1', 'server.ProfileTemplate', 'TEST', {}, {}, 'true', '', 'true', '', '{}', '500', ''])
             self.assertEqual(result['finalStatus'], status)
 
-    def test_parent_routes_template_and_server_organizations_independently(self):
-        variables = {v['properties']['name']: v for v in PARENT['variables']}
-        source_ref = f"$workflow.{PARENT['unique_name']}.input.{variables['Template Organization']['unique_name']}$"
-        dest_ref = f"$workflow.{PARENT['unique_name']}.input.{variables['Server Organization']['unique_name']}$"
-        calls = [a for a in activities(PARENT) if a['type'] == 'workflow.atomic_workflow']
-        derive = next(a for a in calls if a['properties']['workflow_id'] == DERIVE['unique_name'])
-        child_inputs = {v['properties']['name']: derive['properties']['input'][v['unique_name']]
-                        for v in DERIVE['variables'] if v['properties']['scope'] == 'input' and v['unique_name'] in derive['properties']['input']}
-        self.assertEqual(child_inputs['Template Organization'], source_ref)
-        self.assertEqual(child_inputs['Destination Organization'], dest_ref)
-        for other in calls:
-            if other is not derive:
-                self.assertIn(dest_ref, other['properties']['input'].values())
-                self.assertNotIn(source_ref, other['properties']['input'].values())
+    def test_parent_routes_trimmed_inputs_to_each_atomic(self):
+        description = '  Deployment notes  '
+        profile_name = 'NewProfile'
+        target_name = 'Server  Name'
+        inputs = {'Template Organization': f'  {SOURCE}\u00a0',
+                  'Server Organization': f'\t{DESTINATION}  ',
+                  'Template Name': '  Template-One\n',
+                  'New Profile Name': f' {profile_name}\t',
+                  'Server Name or Serial': f'\u3000{target_name}   ',
+                  'Profile Description': description}
+        bindings = {reference(PARENT, variable): inputs[variable['properties']['name']]
+                    for variable in PARENT['variables'] if variable['properties']['scope'] == 'input'}
+        fixture = NativeFixture(bindings, clock=1000)
+        calls = {}
+        for action in PARENT['actions']:
+            if action['type'] == 'core.trim_string':
+                self.assertTrue(fixture.execute(action))
+            if action['type'] == 'workflow.atomic_workflow':
+                calls[action['title']] = {
+                    key: fixture.value(value) for key, value in action['properties']['input'].items()
+                }
+
+        self.assertCountEqual(calls['Resolve exact target server'].values(), [DESTINATION, target_name])
+        derive_bindings = calls['Derive Server Profile from template']
+        derived = {var['properties']['name']: derive_bindings[var['unique_name']]
+                   for var in DERIVE['variables'] if var['unique_name'] in derive_bindings}
+        self.assertEqual(derived['Template Organization'], SOURCE)
+        self.assertEqual(derived['Destination Organization'], DESTINATION)
+        self.assertEqual(derived['Template Name'], 'Template-One')
+        self.assertEqual(derived['New Profile Name'], profile_name)
+        self.assertEqual(derived['Description'], description)
+        for title in ('Assign Server Profile to target server', 'Deploy assigned Server Profile'):
+            self.assertIn(DESTINATION, calls[title].values())
+            self.assertIn(profile_name, calls[title].values())
+            self.assertNotIn(SOURCE, calls[title].values())
 
 
 if __name__ == '__main__':

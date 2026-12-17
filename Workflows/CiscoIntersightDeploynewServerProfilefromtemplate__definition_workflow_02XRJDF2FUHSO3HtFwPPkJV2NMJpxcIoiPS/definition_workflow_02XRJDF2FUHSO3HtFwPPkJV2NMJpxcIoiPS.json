@@ -187,6 +187,101 @@
     "object_type": "definition_workflow",
     "actions": [
       {
+        "unique_name": "definition_activity_02Z3AAXNVAM5J06a26cd3a707f5b79aca7a",
+        "name": "Trim String",
+        "title": "Trim Template Organization",
+        "type": "core.trim_string",
+        "base_type": "activity",
+        "properties": {
+          "continue_on_failure": false,
+          "description": "Remove surrounding whitespace from Template Organization before validation.",
+          "display_name": "Trim Template Organization",
+          "skip_execution": false,
+          "source": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02Z3AAXNVAM5J0c10664be15c04eefa3ff4$",
+          "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+          "trim_leading": true,
+          "trim_trailing": true,
+          "continue_on_empty_source_string": true
+        },
+        "object_type": "definition_activity"
+      },
+      {
+        "unique_name": "definition_activity_02Z3AAXNVAM5J0e10d5148d9c357039f386",
+        "name": "Trim String",
+        "title": "Trim Server Organization",
+        "type": "core.trim_string",
+        "base_type": "activity",
+        "properties": {
+          "continue_on_failure": false,
+          "description": "Remove surrounding whitespace from Server Organization before validation.",
+          "display_name": "Trim Server Organization",
+          "skip_execution": false,
+          "source": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2FZKO05zDHFGFbwUnUS3Ub57Q4Rv$",
+          "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+          "trim_leading": true,
+          "trim_trailing": true,
+          "continue_on_empty_source_string": true
+        },
+        "object_type": "definition_activity"
+      },
+      {
+        "unique_name": "definition_activity_02Z3AAXNVAM5J0907c2ae33c3459f4a52cb",
+        "name": "Trim String",
+        "title": "Trim Template Name",
+        "type": "core.trim_string",
+        "base_type": "activity",
+        "properties": {
+          "continue_on_failure": false,
+          "description": "Remove surrounding whitespace from Template Name before validation.",
+          "display_name": "Trim Template Name",
+          "skip_execution": false,
+          "source": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2G4NJC5DYwj5PUnbCbio2iiJs8qW$",
+          "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+          "trim_leading": true,
+          "trim_trailing": true,
+          "continue_on_empty_source_string": true
+        },
+        "object_type": "definition_activity"
+      },
+      {
+        "unique_name": "definition_activity_02Z3AAXNVAM5J0534d01d4f16e56088275d",
+        "name": "Trim String",
+        "title": "Trim New Profile Name",
+        "type": "core.trim_string",
+        "base_type": "activity",
+        "properties": {
+          "continue_on_failure": false,
+          "description": "Remove surrounding whitespace from New Profile Name before validation.",
+          "display_name": "Trim New Profile Name",
+          "skip_execution": false,
+          "source": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2G9L081scFdTMjtuRR6h3aHuF6kv$",
+          "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+          "trim_leading": true,
+          "trim_trailing": true,
+          "continue_on_empty_source_string": true
+        },
+        "object_type": "definition_activity"
+      },
+      {
+        "unique_name": "definition_activity_02Z3AAXNVAM5J01f53534754bb5fb9960bf",
+        "name": "Trim String",
+        "title": "Trim Server Name or Serial",
+        "type": "core.trim_string",
+        "base_type": "activity",
+        "properties": {
+          "continue_on_failure": false,
+          "description": "Remove surrounding whitespace from Server Name or Serial before validation.",
+          "display_name": "Trim Server Name or Serial",
+          "skip_execution": false,
+          "source": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2GTAVS4MEkJmazQvtwZfqrjzmML3$",
+          "characters_to_trim": "\t\n\u000b\f\r\u001c\u001d\u001e\u001f \u0085\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000",
+          "trim_leading": true,
+          "trim_trailing": true,
+          "continue_on_empty_source_string": true
+        },
+        "object_type": "definition_activity"
+      },
+      {
         "unique_name": "definition_activity_02XRJDF2CZ7FK2PUFxrSyFAhwugi4ICh0MV",
         "name": "Cisco Intersight - Resolve server identity",
         "title": "Resolve exact target server",
@@ -198,8 +293,8 @@
           "display_name": "Resolve exact target server",
           "skip_execution": false,
           "input": {
-            "variable_workflow_02XP0RZYOPW3L49jRXDkaTtjOTzrlLc84TG": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2FZKO05zDHFGFbwUnUS3Ub57Q4Rv$",
-            "variable_workflow_02XP0RZYOPW3M200ZdqR2UUHnZgAewnimSC": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2GTAVS4MEkJmazQvtwZfqrjzmML3$"
+            "variable_workflow_02XP0RZYOPW3L49jRXDkaTtjOTzrlLc84TG": "$activity.definition_activity_02Z3AAXNVAM5J0e10d5148d9c357039f386.output.trimmed$",
+            "variable_workflow_02XP0RZYOPW3M200ZdqR2UUHnZgAewnimSC": "$activity.definition_activity_02Z3AAXNVAM5J01f53534754bb5fb9960bf.output.trimmed$"
           },
           "runtime_user": {
             "target_default": true
@@ -406,14 +501,14 @@
           "skip_execution": false,
           "input": {
             "variable_workflow_02XOKCY8L72FR08Sn0rUTQXg4CX26wiAvKY": "Server",
-            "variable_workflow_02XOKCY8L72G77XH9YMXjGU8zlecRMPjlIx": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02Z3AAXNVAM5J0c10664be15c04eefa3ff4$",
-            "variable_workflow_02XOKCY8L72G45vm0pRxAj3newL1ETYH4Or": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2G4NJC5DYwj5PUnbCbio2iiJs8qW$",
-            "variable_workflow_02XOKCY8L72FV3QORfVS9nVFy8snOwkPHR6": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2G9L081scFdTMjtuRR6h3aHuF6kv$",
+            "variable_workflow_02XOKCY8L72G77XH9YMXjGU8zlecRMPjlIx": "$activity.definition_activity_02Z3AAXNVAM5J06a26cd3a707f5b79aca7a.output.trimmed$",
+            "variable_workflow_02XOKCY8L72G45vm0pRxAj3newL1ETYH4Or": "$activity.definition_activity_02Z3AAXNVAM5J0907c2ae33c3459f4a52cb.output.trimmed$",
+            "variable_workflow_02XOKCY8L72FV3QORfVS9nVFy8snOwkPHR6": "$activity.definition_activity_02Z3AAXNVAM5J0534d01d4f16e56088275d.output.trimmed$",
             "variable_workflow_02XOKCY8L72GK6WueQzZANh4J2fW2QKqSkw": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2GEJ8W0SXB3bIPCEmcSyI5vJY2Sj$",
             "variable_workflow_02XOKCY8L72G02DW4kmjtMhLriz5kfoBErM": "",
             "variable_workflow_02XOKCY8L72FM0I9nLRu8vLNFSH3ck8CLlZ": true,
             "variable_workflow_02XOKCY8L72DM72NSCrciGCyUhzxszkPgou": 600,
-            "variable_workflow_02Z3AAXNVAM5J07116d112dc1d469cb004f": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2FZKO05zDHFGFbwUnUS3Ub57Q4Rv$"
+            "variable_workflow_02Z3AAXNVAM5J07116d112dc1d469cb004f": "$activity.definition_activity_02Z3AAXNVAM5J0e10d5148d9c357039f386.output.trimmed$"
           },
           "runtime_user": {
             "target_default": true
@@ -620,8 +715,8 @@
           "skip_execution": false,
           "input": {
             "variable_workflow_02XOKCY8L728W7XGchohUBL7Ma0M1ZffSDl": "Server",
-            "variable_workflow_02XOKCY8L728X2TXhURhityYOhqDlHmNsTr": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2FZKO05zDHFGFbwUnUS3Ub57Q4Rv$",
-            "variable_workflow_02XOKCY8L728Y2a2hOblbkHkkNeghQ8MS5j": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2G9L081scFdTMjtuRR6h3aHuF6kv$",
+            "variable_workflow_02XOKCY8L728X2TXhURhityYOhqDlHmNsTr": "$activity.definition_activity_02Z3AAXNVAM5J0e10d5148d9c357039f386.output.trimmed$",
+            "variable_workflow_02XOKCY8L728Y2a2hOblbkHkkNeghQ8MS5j": "$activity.definition_activity_02Z3AAXNVAM5J0534d01d4f16e56088275d.output.trimmed$",
             "variable_workflow_02XOKCY8L728Z5G80lls82VUXotDnqpUGkk": "$activity.definition_activity_02XRJDF2CZ7FK2PUFxrSyFAhwugi4ICh0MV.output.variable_workflow_02XP0RZYOPW5A1b2C3d4E5f6G7h8I9j0Klm$",
             "variable_workflow_02XOKCY8L72907ZbMYMiUI4TJuZtvT16584": "$activity.definition_activity_02XRJDF2CZ7FK2PUFxrSyFAhwugi4ICh0MV.output.variable_workflow_02XP0RZYOPW5B1c2D3e4F5g6H7i8J9k0Lmn$",
             "variable_workflow_02XOKCY8L72915RuiDgUDkMDc3nKyn2Cmpx": "",
@@ -832,8 +927,8 @@
           "skip_execution": false,
           "input": {
             "variable_workflow_02XOKCY8L72AU5eC5cbBo6ynhhObCpNVanj": "Server",
-            "variable_workflow_02XOKCY8L72AV3SCRCe50H1Zw1Zc8mJRT0i": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2FZKO05zDHFGFbwUnUS3Ub57Q4Rv$",
-            "variable_workflow_02XOKCY8L72AW6LO5DAi2pYfZWkyy2rr2KZ": "$workflow.definition_workflow_02XRJDF2FUHSO3HtFwPPkJV2NMJpxcIoiPS.input.variable_workflow_02XRJDF2G9L081scFdTMjtuRR6h3aHuF6kv$",
+            "variable_workflow_02XOKCY8L72AV3SCRCe50H1Zw1Zc8mJRT0i": "$activity.definition_activity_02Z3AAXNVAM5J0e10d5148d9c357039f386.output.trimmed$",
+            "variable_workflow_02XOKCY8L72AW6LO5DAi2pYfZWkyy2rr2KZ": "$activity.definition_activity_02Z3AAXNVAM5J0534d01d4f16e56088275d.output.trimmed$",
             "variable_workflow_02XOKCY8L72F90jHIBV6230oPiJD1whSniP": true,
             "variable_workflow_02XOKCY8L72AX6V72SldzHcdmWAQGiavXZT": false,
             "variable_workflow_02XOKCY8L72AY0cI7K8umHRmYp7fRCqL9bD": 0
